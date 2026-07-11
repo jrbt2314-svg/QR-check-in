@@ -1,0 +1,92 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           String        @id @default(cuid())
+  name         String
+  phone        String        @unique
+  role         String        @default("USER")
+  status       String        @default("active")
+  createdAt    DateTime      @default(now())
+  sessions     Session[]
+  participants Participant[]
+  auditLogs    AuditLog[]
+}
+
+model Session {
+  id               String        @id @default(cuid())
+  sessionId        String        @unique
+  joinToken        String        @unique
+  title            String
+  description      String
+  hostId           String
+  host             User          @relation(fields: [hostId], references: [id])
+  qrUrl            String
+  joinUrl          String
+  startsAt         DateTime?
+  endsAt           DateTime?
+  expiresAt        DateTime?
+  status           String        @default("ACTIVE")
+  venue            String?
+  date             String?
+  time             String?
+  category         String?
+  maxParticipants  Int?
+  scanCount        Int           @default(0)
+  successfulJoins Int           @default(0)
+  failedScans     Int           @default(0)
+  duplicateScans   Int           @default(0)
+  lastScannedAt    DateTime?
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+  participants     Participant[]
+  scanEvents       ScanEvent[]
+}
+
+model Participant {
+  id             String   @id @default(cuid())
+  sessionId      String
+  session        Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  userId         String?
+  user           User?    @relation(fields: [userId], references: [id])
+  name           String
+  email          String?
+  phone          String
+  registerNumber String
+  college        String?
+  department     String?
+  year           String?
+  company        String?
+  designation    String?
+  joinedAt       DateTime @default(now())
+}
+
+model ScanEvent {
+  id        String   @id @default(cuid())
+  sessionId String
+  session   Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  eventType String
+  ipAddress String?
+  browser   String?
+  device    String?
+  userAgent String?
+  createdAt DateTime @default(now())
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  userName  String
+  action    String
+  details   String
+  browser   String?
+  device    String?
+  ipAddress String?
+  createdAt DateTime @default(now())
+  user      User?    @relation(fields: [userId], references: [id])
+}

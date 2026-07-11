@@ -1,0 +1,9 @@
+﻿HTTP/1.1 500 Internal Server Error
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+content-type: application/json
+Date: Thu, 09 Jul 2026 18:41:28 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"ok":false,"message":"\nInvalid `__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$prisma$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__[\"prisma\"].session.findUnique()` invocation in\nD:\\i45g\\.next\\dev\\server\\chunks\\[root-of-the-server]__0kt0qtk._.js:232:142\n\n  229     };\n  230 }\n  231 async function getSessionByTokenForJoin(token) {\nΓåÆ 232     return __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$prisma$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__[\"prisma\"].session.findUnique(\n"}

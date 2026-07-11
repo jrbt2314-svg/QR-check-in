@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+:root {
+  --background: #07111f;
+  --foreground: #f6f8ff;
+  --card: rgba(8, 15, 30, 0.8);
+  --border: rgba(255, 255, 255, 0.12);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at top left, rgba(75, 85, 255, 0.22), transparent 30%),
+    linear-gradient(135deg, #030712 0%, #07111f 40%, #0f172a 100%);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: rgba(129, 140, 248, 0.35);
+  color: white;
+}
+
+@keyframes floatDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(22px, -18px, 0) scale(1.05);
+  }
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.06);
+  }
+}
+
+.glow-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(18px);
+  animation: floatDrift 12s ease-in-out infinite;
+}
+
+.glow-orb-1 {
+  top: -6rem;
+  right: -4rem;
+  height: 18rem;
+  width: 18rem;
+  background: rgba(99, 102, 241, 0.35);
+  animation-duration: 14s;
+}
+
+.glow-orb-2 {
+  left: -5rem;
+  bottom: 8rem;
+  height: 16rem;
+  width: 16rem;
+  background: rgba(34, 211, 238, 0.2);
+  animation-duration: 16s;
+}
+
+.glow-orb-3 {
+  right: 20%;
+  bottom: -2rem;
+  height: 12rem;
+  width: 12rem;
+  background: rgba(236, 72, 153, 0.2);
+  animation-duration: 10s;
+}
+
+.panel-glow {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 20px 60px rgba(2, 6, 23, 0.45);
+}
+
+.panel-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.panel-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.16) 50%, transparent 80%);
+  transform: translateX(-120%);
+  transition: transform 0.6s ease;
+}
+
+.panel-sheen:hover::after {
+  transform: translateX(120%);
+}
