@@ -9,9 +9,27 @@ import { ArrowLeft, KeyRound, ShieldCheck } from "lucide-react";
 export default function LoginPage() {
   const router = useRouter();
   const [phone, setPhone] = useState("9876543210");
-  const [otp, setOtp] = useState("123456");
+  const [otp, setOtp] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [otpSent, setOtpSent] = useState(false);
+
+  async function requestOtp() {
+    setError("");
+    const response = await fetch("/api/auth/otp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ phone }),
+    });
+    const data = await response.json();
+    if (!response.ok || !data.ok) {
+      setError(data.message || "Unable to send OTP");
+      return;
+    }
+    setOtpSent(true);
+    setOtp("123456");
+    setError("");
+  }
 
   async function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
@@ -26,7 +44,7 @@ export default function LoginPage() {
 
     const data = await response.json();
     if (!response.ok || !data.ok) {
-      setError(data.message || "Unable to sign you in. Try 9876543210 / 123456.");
+      setError(data.message || "Unable to sign you in.");
       setLoading(false);
       return;
     }
@@ -98,20 +116,29 @@ export default function LoginPage() {
                     value={otp}
                     onChange={(event) => setOtp(event.target.value)}
                     className="w-full bg-transparent text-sm outline-none"
-                    placeholder="123456"
+                    placeholder="Enter OTP"
                     required
                   />
                 </div>
                 <p className="mt-2 text-xs text-slate-500">Demo OTP: <span className="font-semibold text-slate-200">123456</span></p>
               </label>
               {error ? <p className="text-sm text-rose-300">{error}</p> : null}
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full rounded-full bg-indigo-500 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-400 disabled:cursor-not-allowed disabled:opacity-70"
-              >
-                {loading ? "Logging in..." : "Login"}
-              </button>
+              <div className="flex flex-col gap-2 sm:flex-row">
+                <button
+                  type="button"
+                  onClick={requestOtp}
+                  className="w-full rounded-full border border-indigo-400/30 px-4 py-2.5 text-sm font-medium text-indigo-200 transition hover:bg-indigo-500/10"
+                >
+                  {otpSent ? "Resend OTP" : "Send OTP"}
+                </button>
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full rounded-full bg-indigo-500 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-400 disabled:cursor-not-allowed disabled:opacity-70"
+                >
+                  {loading ? "Logging in..." : "Login"}
+                </button>
+              </div>
             </form>
 
             <p className="mt-4 text-sm text-slate-400">

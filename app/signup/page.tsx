@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ArrowLeft, CheckCircle2, User, Mail, Lock, MapPin, Phone } from "lucide-react";
 
 export default function SignupPage() {
+  const router = useRouter();
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
@@ -13,11 +15,56 @@ export default function SignupPage() {
   const [address, setAddress] = useState("");
   const [stateValue, setStateValue] = useState("");
   const [phone, setPhone] = useState("");
+  const [otp, setOtp] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [otpSent, setOtpSent] = useState(false);
 
-  function handleSubmit(event: React.FormEvent) {
+  async function requestOtp() {
+    setError("");
+    const response = await fetch("/api/auth/otp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ phone }),
+    });
+    const data = await response.json();
+    if (!response.ok || !data.ok) {
+      setError(data.message || "Unable to send OTP");
+      return;
+    }
+    setOtpSent(true);
+    setOtp("123456");
+  }
+
+  async function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
+    setLoading(true);
+    setError("");
+
+    const response = await fetch("/api/auth/signup", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: `${firstName} ${lastName}`.trim(),
+        phone,
+        otp,
+        email,
+        password,
+        address,
+        state: stateValue,
+      }),
+    });
+    const data = await response.json();
+    if (!response.ok || !data.ok) {
+      setError(data.message || "Unable to create account");
+      setLoading(false);
+      return;
+    }
+
     setSubmitted(true);
+    setLoading(false);
+    setTimeout(() => router.push("/dashboard"), 600);
   }
 
   return (
@@ -173,12 +220,33 @@ export default function SignupPage() {
                   </label>
                 </div>
 
-                <button
-                  type="submit"
-                  className="w-full rounded-full bg-indigo-500 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-400"
-                >
-                  Create account
-                </button>
+                <label className="block text-sm text-slate-300">
+                  <span className="mb-1.5 block">OTP</span>
+                  <input
+                    value={otp}
+                    onChange={(event) => setOtp(event.target.value)}
+                    className="w-full rounded-2xl border border-sky-300/15 bg-slate-900/70 px-3 py-2.5 text-sm outline-none"
+                    placeholder="Enter OTP"
+                    required
+                  />
+                </label>
+                {error ? <p className="text-sm text-rose-300">{error}</p> : null}
+                <div className="flex flex-col gap-2 sm:flex-row">
+                  <button
+                    type="button"
+                    onClick={requestOtp}
+                    className="w-full rounded-full border border-indigo-400/30 px-4 py-2.5 text-sm font-medium text-indigo-200 transition hover:bg-indigo-500/10"
+                  >
+                    {otpSent ? "Resend OTP" : "Send OTP"}
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="w-full rounded-full bg-indigo-500 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-400 disabled:opacity-70"
+                  >
+                    {loading ? "Creating account..." : "Create account"}
+                  </button>
+                </div>
               </form>
             )}
           </motion.div>

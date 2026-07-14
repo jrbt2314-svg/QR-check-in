@@ -1705,6 +1705,26 @@
       "browser": "Chrome",
       "device": "Desktop",
       "ipAddress": "127.0.0.1"
+    },
+    {
+      "id": "log-f9b0f462-d3b0-4c34-914c-a1f28e0cfc30",
+      "user": "Jordan Lee",
+      "action": "Login",
+      "details": "Authenticated via OTP",
+      "createdAt": "2026-07-14T08:14:07.703Z",
+      "browser": "Chrome",
+      "device": "Desktop",
+      "ipAddress": "127.0.0.1"
+    },
+    {
+      "id": "log-ee7401a8-9647-4503-aafc-464f7e13df2d",
+      "user": "Jordan Lee",
+      "action": "Login",
+      "details": "Authenticated via OTP",
+      "createdAt": "2026-07-14T09:28:43.129Z",
+      "browser": "Chrome",
+      "device": "Desktop",
+      "ipAddress": "127.0.0.1"
     }
   ],
   "settings": {

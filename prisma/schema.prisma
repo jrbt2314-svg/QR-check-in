@@ -4,7 +4,6 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
 }
 
 model User {
@@ -26,6 +25,7 @@ model Session {
   title            String
   description      String
   hostId           String
+  hostName         String?
   host             User          @relation(fields: [hostId], references: [id])
   qrUrl            String
   joinUrl          String
@@ -77,6 +77,44 @@ model ScanEvent {
   device    String?
   userAgent String?
   createdAt DateTime @default(now())
+}
+
+model FeedbackEntry {
+  id                    String   @id @default(cuid())
+  sessionId             String
+  joinToken             String
+  email                 String?
+  username              String?
+  registerNumber        String?
+  department            String?
+  academicYear         String?
+  participantRole       String?
+  overallRating         String
+  contentRelevance      String
+  followUpInterest      String
+  recommend             String
+  difficultyLevel       String?
+  favoritePart          String?
+  suggestions           String?
+  npsScore              String?
+  qrExperience          String?
+  certificateExperience String?
+  learningOutcomes      String?
+  selectedTopics        String[]
+  futureInterests       String[]
+  preferredSessionMode  String?
+  preferredTime         String?
+  preferredLanguage     String?
+  notificationPreference String?
+  comments              String?
+  createdAt             DateTime @default(now())
+}
+
+model AppSetting {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     String
+  updatedAt DateTime @updatedAt
 }
 
 model AuditLog {
