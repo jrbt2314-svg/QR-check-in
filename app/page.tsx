@@ -35,16 +35,16 @@ export default function Home() {
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55 }}
-        className="mx-auto flex max-w-7xl flex-col gap-6 rounded-[32px] border border-white/10 bg-white/10 p-6 shadow-2xl shadow-black/30 backdrop-blur-xl sm:p-8 lg:p-10"
+        className="glass-card mx-auto flex max-w-7xl flex-col gap-6 rounded-[32px] border border-white/10 p-6 sm:p-8 lg:p-10"
       >
-        <header className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-slate-950/60 px-5 py-4">
+        <header className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-white/10 bg-slate-950/70 px-5 py-5 shadow-[0_20px_45px_rgba(0,0,0,0.18)]">
           <div>
-            <p className="text-sm uppercase tracking-[0.35em] text-indigo-300">Northstar Enterprise</p>
-            <h1 className="text-xl font-semibold">QR Session Command Center</h1>
+            <p className="text-sm uppercase tracking-[0.35em] text-sky-300/80">Northstar Enterprise</p>
+            <h1 className="text-xl font-semibold text-white">QR Session Command Center</h1>
           </div>
           <Link
             href="/login"
-            className="inline-flex items-center gap-2 rounded-full border border-indigo-400/40 bg-indigo-500/15 px-4 py-2 text-sm font-medium text-indigo-200 transition hover:bg-indigo-500/25"
+            className="inline-flex items-center gap-2 rounded-full border border-sky-400/25 bg-sky-500/10 px-4 py-2 text-sm font-medium text-sky-100 transition hover:bg-sky-500/20"
           >
             Login <ArrowRight size={16} />
           </Link>
@@ -55,13 +55,13 @@ export default function Home() {
             initial={{ opacity: 0, x: -16 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.1, duration: 0.5 }}
-            className="panel-glow rounded-[28px] border border-white/10 bg-gradient-to-br from-slate-950/80 via-slate-900/70 to-indigo-950/80 p-8 sm:p-10"
+            className="glass-card panel-glow rounded-[28px] p-8 sm:p-10"
           >
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 text-sm text-emerald-200">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-sky-300/20 bg-sky-500/10 px-3 py-1 text-sm text-sky-200">
               <Sparkles size={14} />
               Premium event operations at enterprise scale
             </div>
-            <h2 className="max-w-2xl text-4xl font-semibold tracking-tight sm:text-5xl">
+            <h2 className="max-w-2xl text-3xl font-semibold tracking-tight text-white sm:text-4xl">
               Turn every event into a beautifully managed, QR-powered turnout experience.
             </h2>
             <p className="mt-4 max-w-2xl text-lg text-slate-300">
@@ -69,10 +69,10 @@ export default function Home() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
-                href="/login"
-                className="rounded-full bg-indigo-500 px-5 py-3 font-medium text-white transition hover:bg-indigo-400"
+                href="/signup"
+                className="rounded-full bg-gradient-to-r from-sky-400 to-violet-500 px-5 py-3 font-medium text-white shadow-lg shadow-sky-500/20 transition hover:opacity-95"
               >
-                Open the platform
+                Sign up
               </Link>
               <Link
                 href="/sessions"
@@ -81,21 +81,27 @@ export default function Home() {
                 Explore sessions
               </Link>
             </div>
+            <div className="mt-4 text-sm text-slate-400">
+              Already have an account?{' '}
+              <Link href="/login" className="font-semibold text-sky-200 hover:text-sky-100">
+                Log in
+              </Link>
+            </div>
           </motion.div>
 
           <motion.div
             initial={{ opacity: 0, x: 16 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.12, duration: 0.5 }}
-            className="panel-glow rounded-[28px] border border-white/10 bg-slate-950/65 p-8"
+            className="glass-card panel-glow rounded-[28px] p-8"
           >
             <div className="mb-4 flex items-center gap-3">
-              <div className="rounded-2xl bg-indigo-500/15 p-3 text-indigo-300">
+              <div className="rounded-2xl bg-sky-500/10 p-3 text-sky-300">
                 <Users size={20} />
               </div>
               <div>
                 <p className="text-sm text-slate-400">Live capabilities</p>
-                <p className="text-lg font-semibold">Everything in one flow</p>
+                <p className="text-lg font-semibold text-white">Everything in one flow</p>
               </div>
             </div>
             <ul className="space-y-3 text-sm text-slate-300">
@@ -124,10 +130,10 @@ export default function Home() {
                 whileHover={{ y: -6, scale: 1.01 }}
                 className="panel-sheen rounded-[24px] border border-white/10 bg-slate-950/55 p-5"
               >
-                <div className="mb-4 inline-flex rounded-2xl bg-white/10 p-3 text-indigo-300">
+                <div className="mb-4 inline-flex rounded-2xl bg-white/10 p-3 text-sky-300">
                   <Icon size={18} />
                 </div>
-                <h3 className="text-lg font-semibold">{feature.title}</h3>
+                <h3 className="text-lg font-semibold text-white">{feature.title}</h3>
                 <p className="mt-2 text-sm text-slate-400">{feature.description}</p>
               </motion.article>
             );

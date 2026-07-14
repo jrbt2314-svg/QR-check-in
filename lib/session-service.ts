@@ -252,8 +252,8 @@ export async function registerParticipant(input: {
 
 export async function recordSessionFeedback(input: SessionFeedbackInput) {
   const store = await readStore();
-  if (!Array.isArray((store as any).feedback)) {
-    (store as any).feedback = [];
+  if (!Array.isArray(store.feedback)) {
+    store.feedback = [];
   }
   const session = store.sessions.find((entry) => entry.joinToken === input.joinToken);
   if (!session) {
