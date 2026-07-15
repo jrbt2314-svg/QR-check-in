@@ -250,7 +250,7 @@ async function tryEnablePrismaStore() {
     return prismaStoreReady;
   }
 
-  if (!process.env.DATABASE_URL) {
+  if (!process.env.DATABASE_URL || !prisma) {
     prismaStoreReady = false;
     prismaStoreError = "DATABASE_URL is not configured";
     return false;
